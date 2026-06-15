@@ -1,0 +1,243 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fc;
+    color: #1a2c3e;
+    padding: 24px 20px;
+}
+
+.dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+.header h1 {
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: #0a2b3e;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.header h1 i {
+    color: #e67e22;
+    font-size: 2rem;
+}
+.sub {
+    color: #2c6e9e;
+    font-weight: 500;
+    margin-top: 6px;
+    border-left: 4px solid #e67e22;
+    padding-left: 14px;
+}
+
+/* Cards KPI */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.kpi-card {
+    background: white;
+    border-radius: 24px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    border: 1px solid #e2edf2;
+}
+.kpi-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #5f7f95;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.kpi-value {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #1e4663;
+}
+.kpi-unit {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6c8ea0;
+}
+.alert-badge {
+    background: #fef2e8;
+    color: #e67e22;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 8px;
+}
+.critical {
+    border-left: 5px solid #e63946;
+}
+
+/* Filtros */
+.filters-panel {
+    background: white;
+    border-radius: 28px;
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+    border: 1px solid #e9f0f3;
+}
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 150px;
+}
+.filter-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #2c6e9e;
+}
+select, .reset-btn {
+    padding: 8px 14px;
+    border-radius: 40px;
+    border: 1px solid #cbdde6;
+    background: white;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.reset-btn {
+    background: #eef2f5;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.reset-btn:hover {
+    background: #e2e8ed;
+}
+
+/* Gráficos e rankings */
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+.chart-card {
+    background: white;
+    border-radius: 28px;
+    padding: 20px;
+    border: 1px solid #e6edf2;
+}
+.card-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    color: #134b73;
+    border-left: 4px solid #e67e22;
+    padding-left: 12px;
+}
+.rank-list {
+    margin-top: 16px;
+}
+.rank-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ecf3f7;
+}
+.rank-value {
+    background: #f0f5f9;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+.badge-warning {
+    background: #fee2e2;
+    color: #c2410c;
+}
+.delay-highlight {
+    font-weight: 800;
+    color: #e63946;
+}
+
+/* Tabelas */
+.critical-section {
+    background: white;
+    border-radius: 28px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #e6edf2;
+}
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.critical-table {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+th {
+    text-align: left;
+    padding: 12px 8px;
+    background: #f8fafc;
+    color: #2c5a7a;
+}
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eef2f6;
+}
+.status-atrasado {
+    background: #fff0f0;
+    color: #c7252e;
+    border-radius: 30px;
+    padding: 4px 10px;
+    display: inline-block;
+}
+.status-ontime {
+    background: #e0f2e9;
+    color: #2c6e3c;
+    border-radius: 30px;
+    padding: 4px 10px;
+}
+.footer-note {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #6f9bbb;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid #dce7ef;
+}
+
+@media (max-width: 780px) {
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+    .kpi-value {
+        font-size: 1.8rem;
+    }
+}

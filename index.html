@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dashboard Logístico | Monitor de Atrasos em Entregas</title>
+    <!-- Fontes e ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <div class="header">
+        <h1><i class="fas fa-truck-fast"></i> Monitor Inteligente de Atrasos Logísticos</h1>
+        <div class="sub">Análise em tempo real | Priorização de gargalos | Decisão estratégica</div>
+    </div>
+
+    <!-- KPIs Dinâmicos -->
+    <div class="kpi-grid" id="kpiContainer">
+        <div class="kpi-card"><div class="kpi-title"><i class="fas fa-boxes"></i> Total Entregas</div><div class="kpi-value" id="totalEntregas">-</div></div>
+        <div class="kpi-card"><div class="kpi-title"><i class="fas fa-clock"></i> Taxa de Atraso</div><div class="kpi-value" id="taxaAtraso">-<span class="kpi-unit">%</span></div><div id="alertaTaxa" class="alert-badge"></div></div>
+        <div class="kpi-card"><div class="kpi-title"><i class="fas fa-calendar-week"></i> Média Atraso (dias)</div><div class="kpi-value" id="mediaAtraso">-<span class="kpi-unit"> dias</span></div></div>
+        <div class="kpi-card critical"><div class="kpi-title"><i class="fas fa-exclamation-triangle"></i> Entregas Críticas</div><div class="kpi-value" id="entregasCriticas">-</div><div class="alert-badge">atraso > 5 dias</div></div>
+    </div>
+
+    <!-- Filtros interativos -->
+    <div class="filters-panel">
+        <div class="filter-group">
+            <label><i class="fas fa-map-marker-alt"></i> Região</label>
+            <select id="filterRegiao"><option value="all">Todas as regiões</option></select>
+        </div>
+        <div class="filter-group">
+            <label><i class="fas fa-truck"></i> Transportadora</label>
+            <select id="filterTransportadora"><option value="all">Todas</option></select>
+        </div>
+        <div class="filter-group">
+            <label><i class="fas fa-check-circle"></i> Status da Entrega</label>
+            <select id="filterStatus">
+                <option value="all">Todos</option>
+                <option value="Atrasado">Atrasadas</option>
+                <option value="No Prazo">No Prazo</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <button id="resetFilters" class="reset-btn"><i class="fas fa-undo-alt"></i> Limpar Filtros</button>
+        </div>
+    </div>
+
+    <!-- Gráficos principais + rankings -->
+    <div class="charts-row">
+        <div class="chart-card">
+            <div class="card-title"><i class="fas fa-chart-bar"></i> Média de Atraso por Transportadora</div>
+            <canvas id="chartCarrier" width="400" height="250" style="max-height: 250px;"></canvas>
+            <div class="rank-list" id="rankTransportadoras"></div>
+        </div>
+        <div class="chart-card">
+            <div class="card-title"><i class="fas fa-chart-simple"></i> Entregas por Região: Atrasadas vs No Prazo</div>
+            <canvas id="chartRegionStatus" width="400" height="250" style="max-height: 250px;"></canvas>
+            <div class="rank-list" id="rankRegioesAtraso"></div>
+        </div>
+    </div>
+
+    <!-- Priorização automática: maiores atrasos (críticos) -->
+    <div class="critical-section">
+        <div class="section-title"><i class="fas fa-fire-flame-curved"></i> 🔥 Priorização dos Maiores Problemas Operacionais</div>
+        <div class="critical-table">
+            <table id="topDelaysTable">
+                <thead><tr><th>ID Entrega</th><th>Região</th><th>Transportadora</th><th>Data Prevista</th><th>Data Real</th><th>Dias Atraso</th><th>Status</th></tr></thead>
+                <tbody id="topDelaysBody"><tr><td colspan="7">Carregando...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tabela completa com todas as entregas (filtrada) -->
+    <div class="critical-section">
+        <div class="section-title"><i class="fas fa-list-ul"></i> 📋 Relatório de Entregas (filtrado)</div>
+        <div class="critical-table">
+            <table id="fullTable" style="font-size: 0.8rem;">
+                <thead><tr><th>ID</th><th>Região</th><th>Transportadora</th><th>Data Prevista</th><th>Data Real</th><th>Atraso (dias)</th><th>Status</th></tr></thead>
+                <tbody id="fullTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <div class="footer-note">
+        <i class="fas fa-chart-line"></i> Dashboard com indicadores em tempo real | Dados baseados em amostra operacional | Destaque automático para entregas críticas
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
